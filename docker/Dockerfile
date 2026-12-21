@@ -25,7 +25,9 @@ COPY composer.json composer.lock ./
 RUN composer install --no-interaction --prefer-dist --no-progress
 
 COPY public/ public/
+COPY src/ src/
+COPY tests/ tests/
 COPY templates/ templates/
-COPY phpstan.neon .php-cs-fixer.dist.php ./
+COPY phpstan.neon .php-cs-fixer.dist.php phpunit.xml ./
 COPY --from=styles /build/public/blog.css public/blog.css
 RUN install -d -o www-data -g www-data var/smarty
