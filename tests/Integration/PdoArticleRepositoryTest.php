@@ -5,25 +5,20 @@ declare(strict_types=1);
 namespace Tests\Integration;
 
 use Blog\Domain\Category;
-use Blog\Infrastructure\MySqlConnection;
 use Blog\Infrastructure\PdoArticleRepository;
 use PDO;
 use PDOException;
-use PDOStatement;
-use PHPUnit\Framework\TestCase;
 use Tests\ArticleFixture;
 
-final class PdoArticleRepositoryTest extends TestCase
+final class PdoArticleRepositoryTest extends MySqlTestCase
 {
-    private PDO $db;
     private PdoArticleRepository $articles;
     private Category $coffee;
     private Category $equipment;
 
     protected function setUp(): void
     {
-        $this->db = MySqlConnection::connect();
-        $this->clearFixtures();
+        parent::setUp();
         $this->articles = new PdoArticleRepository($this->db);
         $this->coffee = new Category(3, 'Кофе', 'Всё о кофе');
         $this->equipment = new Category(7, 'Техника', 'Кухонная техника');
@@ -34,24 +29,10 @@ final class PdoArticleRepositoryTest extends TestCase
         }
     }
 
-    protected function tearDown(): void
+    protected function clearFixtures(): void
     {
-        $this->clearFixtures();
-    }
-
-    private function clearFixtures(): void
-    {
-        self::assertSame('blog_test', $this->query('SELECT DATABASE()')->fetchColumn());
         $this->db->exec('DELETE FROM articles WHERE id = 42');
         $this->db->exec('DELETE FROM categories WHERE id IN (3, 7)');
-    }
-
-    private function query(string $sql): PDOStatement
-    {
-        $statement = $this->db->query($sql);
-        self::assertInstanceOf(PDOStatement::class, $statement);
-
-        return $statement;
     }
 
     public function testOneArticleCanBelongToTwoCategories(): void

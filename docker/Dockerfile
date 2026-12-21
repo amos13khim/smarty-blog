@@ -25,6 +25,8 @@ COPY composer.json composer.lock ./
 RUN composer install --no-interaction --prefer-dist --no-progress
 
 COPY public/ public/
+COPY bin/ bin/
+COPY database/demo.php database/demo.php
 COPY src/ src/
 COPY tests/ tests/
 COPY templates/ templates/
