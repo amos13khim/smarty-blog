@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+.idea
+.vscode
+var
+vendor
+node_modules
+public/blog.css
+.php-cs-fixer.cache
+.phpunit.cache

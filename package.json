@@ -1,0 +1,10 @@
+{
+    "name": "blog-styles",
+    "private": true,
+    "scripts": {
+        "build:css": "sass --no-source-map --style=compressed assets/scss/blog.scss public/blog.css"
+    },
+    "devDependencies": {
+        "sass": "1.109.0"
+    }
+}

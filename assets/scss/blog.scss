@@ -1,0 +1,32 @@
+$content-width: 66rem;
+$gutter: 1.5rem;
+$brand-color: #2b5364;
+
+body {
+    margin: 0;
+    color: #233d47;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header {
+    padding: 0.75rem max($gutter, (100% - $content-width) / 2);
+    background: $brand-color;
+    color: white;
+    font-size: 1.25rem;
+}
+
+.empty-state {
+    margin: 12vh auto;
+    padding: 0 $gutter;
+    text-align: center;
+
+    h1 {
+        margin: 0;
+        font-size: 1.75rem;
+    }
+
+    p {
+        margin-top: 0.5rem;
+        color: #576b75;
+    }
+}
