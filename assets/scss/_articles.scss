@@ -1,0 +1,107 @@
+.category-section + .category-section {
+    margin-top: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.category-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+
+    h2 {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.055em;
+    }
+
+    a {
+        flex: none;
+        font-size: 0.9375rem;
+        font-weight: 500;
+    }
+}
+
+.article-grid {
+    display: grid;
+    gap: 2.75rem 1.375rem;
+}
+
+.article-cover {
+    aspect-ratio: 8 / 5;
+    border-radius: 0.5rem;
+    background: #edf2f4;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+    }
+}
+
+.article-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+
+    h3, time, p, a {
+        margin-inline: clamp(0rem, 1vw, 0.875rem);
+    }
+
+    h3 {
+        margin-block: 1rem 0;
+        font-size: 1.1875rem;
+        font-weight: 550;
+        line-height: 1.32;
+        color: #404587;
+        text-wrap: balance;
+    }
+
+    time {
+        margin-top: 0.65rem;
+        font-size: 0.8125rem;
+        color: #68717b;
+    }
+
+    p {
+        margin-block: 1rem;
+        color: #53626e;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+    }
+
+    a {
+        justify-self: start;
+        align-self: end;
+        font-size: 0.9375rem;
+        font-weight: 500;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    &:hover h3, &:focus-within h3 {
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+    }
+}
+
+@media (min-width: 48rem) {
+    .article-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 0;
+    }
+
+    .article-card {
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+    }
+}

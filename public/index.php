@@ -2,13 +2,19 @@
 
 declare(strict_types=1);
 
-use Smarty\Smarty;
+use Blog\Infrastructure\MySqlConnection;
+use Blog\Infrastructure\PdoLatestArticles;
+use Blog\Presentation\HomeController;
+use Blog\Presentation\Templates;
 
-$root = dirname(__DIR__);
-require $root . '/vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
 
-$smarty = new Smarty();
-$smarty->setTemplateDir($root . '/templates');
-$smarty->setCompileDir($root . '/var/smarty');
-$smarty->setEscapeHtml(true);
-$smarty->display('home.tpl');
+try {
+    $articles = new PdoLatestArticles(MySqlConnection::connect());
+    $home = new HomeController($articles, Templates::create());
+    echo $home->show();
+} catch (Throwable $error) {
+    error_log((string) $error);
+    http_response_code(500);
+    echo 'Страница временно недоступна. Попробуйте обновить её позже.';
+}

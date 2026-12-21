@@ -1,26 +1,102 @@
-$content-width: 66rem;
-$gutter: 1.5rem;
-$brand-color: #2b5364;
+@use 'articles';
 
-body {
-    margin: 0;
-    color: #233d47;
-    font: 1rem/1.5 system-ui, sans-serif;
+@font-face {
+    font-family: Onest;
+    src: url('/fonts/onest-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
 }
 
-header {
-    padding: 0.75rem max($gutter, (100% - $content-width) / 2);
+@font-face {
+    font-family: Onest;
+    src: url('/fonts/onest-cyrillic-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+$content-width: 70rem;
+$brand-color: #2b5364;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    color: #1b242c;
+    background: white;
+    font: 1rem/1.5 Onest, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: $brand-color;
+    text-underline-offset: 0.22em;
+
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 4px;
+    }
+}
+
+.container {
+    width: min($content-width, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+    margin-inline: auto;
+}
+
+main {
+    flex: 1;
+    padding-block: clamp(2.25rem, 4vw, 3.5rem) clamp(4rem, 7vw, 6rem);
+}
+
+.site-header,
+.site-footer {
     background: $brand-color;
     color: white;
-    font-size: 1.25rem;
+}
+
+.logo {
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 1.25;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+        outline-offset: 0;
+    }
+}
+
+.site-footer {
+    text-align: center;
+    padding: clamp(3rem, 6vw, 5rem) 1rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .empty-state {
     margin: 12vh auto;
-    padding: 0 $gutter;
     text-align: center;
 
-    h1 {
+    h2 {
         margin: 0;
         font-size: 1.75rem;
     }

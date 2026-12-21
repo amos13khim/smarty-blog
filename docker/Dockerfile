@@ -32,4 +32,7 @@ COPY tests/ tests/
 COPY templates/ templates/
 COPY phpstan.neon .php-cs-fixer.dist.php phpunit.xml ./
 COPY --from=styles /build/public/blog.css public/blog.css
+COPY --from=styles /build/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2 public/fonts/
+COPY --from=styles /build/node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2 public/fonts/
+COPY --from=styles /build/node_modules/@fontsource-variable/onest/LICENSE public/fonts/onest-license.txt
 RUN install -d -o www-data -g www-data var/smarty
