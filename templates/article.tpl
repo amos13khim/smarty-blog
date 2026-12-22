@@ -29,4 +29,12 @@
             {/foreach}
         </div>
     </article>
+    {if $related}
+        <section class="related-articles" aria-labelledby="related-heading">
+            <div class="section-heading">
+                <h2 id="related-heading">Похожие статьи</h2>
+            </div>
+            {include file='components/article-grid.tpl' articles=$related showViews=false}
+        </section>
+    {/if}
 {/block}

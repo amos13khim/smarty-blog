@@ -6,6 +6,7 @@ use Blog\Infrastructure\MySqlConnection;
 use Blog\Infrastructure\PdoArticleRepository;
 use Blog\Infrastructure\PdoCategoryArticles;
 use Blog\Infrastructure\PdoLatestArticles;
+use Blog\Infrastructure\PdoRelatedArticles;
 use Blog\Infrastructure\SessionArticleViews;
 use Blog\Presentation\ArticleController;
 use Blog\Presentation\CategoryController;
@@ -33,8 +34,14 @@ try {
     }
 
     if (preg_match('~\A/articles/([1-9][0-9]{0,9})\z~', $path, $matches)) {
-        $articles = new PdoArticleRepository(MySqlConnection::connect());
-        $article = new ArticleController($articles, new SessionArticleViews($articles), $smarty);
+        $db = MySqlConnection::connect();
+        $articles = new PdoArticleRepository($db);
+        $article = new ArticleController(
+            $articles,
+            new SessionArticleViews($articles),
+            new PdoRelatedArticles($db),
+            $smarty,
+        );
         echo $article->show((int) $matches[1], countView: $method === 'GET');
         return;
     }

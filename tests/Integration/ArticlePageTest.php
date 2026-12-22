@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Integration;
 
 use Blog\Infrastructure\PdoArticleRepository;
+use Blog\Infrastructure\PdoRelatedArticles;
 use Blog\Infrastructure\SessionArticleViews;
 use Blog\Presentation\ArticleController;
 use Blog\Presentation\HttpError;
@@ -25,6 +26,7 @@ final class ArticlePageTest extends MySqlTestCase
         $this->controller = new ArticleController(
             $this->articles,
             new SessionArticleViews($this->articles),
+            new PdoRelatedArticles($this->db),
             Templates::create(),
         );
 
@@ -65,6 +67,25 @@ final class ArticlePageTest extends MySqlTestCase
         self::assertStringContainsString('<p>Первый абзац.</p>', $html);
         self::assertStringContainsString('<p>&lt;em&gt;Второй&lt;/em&gt;</p>', $html);
         self::assertMatchesRegularExpression('~Просмотры</span>\s+13\s+</span>~u', $html);
+    }
+
+    public function testRelatedCardDoesNotCountAsAViewOfTheOtherArticle(): void
+    {
+        $html = $this->controller->show(301, countView: true);
+
+        self::assertStringContainsString('Похожие статьи', $html);
+        self::assertSame(1, substr_count($html, 'href="/articles/'));
+        self::assertStringContainsString('href="/articles/302"', $html);
+        self::assertSame(0, $this->articles->findPublished(302)?->views);
+    }
+
+    public function testOnlyPublishedArticleHasNoRecommendationsSection(): void
+    {
+        $this->db->exec("UPDATE articles SET published_at = '2999-01-01' WHERE id = 302");
+        $html = $this->controller->show(301, countView: true);
+
+        self::assertStringNotContainsString('Похожие статьи', $html);
+        self::assertStringNotContainsString('href="/articles/', $html);
     }
 
     public function testEachArticleCountsOncePerSession(): void

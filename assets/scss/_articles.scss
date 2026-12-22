@@ -1,10 +1,11 @@
 @use 'colors';
 
-.category-section + .category-section {
+.category-section + .category-section,
+.related-articles {
     margin-top: clamp(4.5rem, 8vw, 7.5rem);
 }
 
-.category-heading {
+.section-heading {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
