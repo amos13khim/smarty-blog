@@ -52,7 +52,7 @@ final class HomePageTest extends MySqlTestCase
         self::assertStringContainsString('Дом &amp; сад', $html);
         self::assertStringContainsString('&lt;Кофе&gt;', $html);
         self::assertStringContainsString('&lt;em&gt;Описание&lt;/em&gt;', $html);
-        self::assertStringContainsString('src="/images/beans.jpg"', $html);
+        self::assertMatchesRegularExpression('~src="/images/beans.jpg" alt="[^"]+"~', $html);
         self::assertStringNotContainsString('https://example.org/', $html);
         self::assertStringNotContainsString('Полный текст', $html);
     }

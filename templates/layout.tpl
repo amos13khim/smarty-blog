@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="/blog.css">
 </head>
 <body>
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
     <header class="site-header">
         <div class="container">
             <a class="logo" href="/" aria-label="Blogy, главная">Blogy.</a>
         </div>
     </header>
-    <main class="container">
+    <main class="container" id="content" tabindex="-1">
         {block name=content}{/block}
     </main>
     <footer class="site-footer">

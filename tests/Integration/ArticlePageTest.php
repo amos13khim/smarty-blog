@@ -60,7 +60,7 @@ final class ArticlePageTest extends MySqlTestCase
         self::assertSame(PHP_SESSION_NONE, session_status());
         self::assertStringContainsString('<h1>Кофе дома</h1>', $html);
         self::assertStringContainsString('Выбор зёрен', $html);
-        self::assertStringContainsString('src="/images/beans.jpg"', $html);
+        self::assertMatchesRegularExpression('~src="/images/beans.jpg" alt="[^"]+"~', $html);
         self::assertStringContainsString('10 марта 2022', $html);
         self::assertStringContainsString('href="/categories/301">Кофе &amp; чай</a>', $html);
         self::assertStringContainsString('href="/categories/302">Дом</a>', $html);

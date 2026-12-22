@@ -20,7 +20,7 @@
                 {include file='components/article-meta.tpl' showViews=true}
             </div>
             {if $cover}
-                <img src="{$cover}" alt="" width="1080" height="675" fetchpriority="high">
+                <img src="{$cover->path}" alt="{$cover->alt}" width="1080" height="675" fetchpriority="high">
             {/if}
         </header>
         <div class="story-body">
