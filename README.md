@@ -72,13 +72,17 @@ MySQL увеличивает счётчик командой `UPDATE articles SE
 
 ## Проверки
 
-Команда запускает PHPStan на уровне `max`, проверяет стиль по PSR-12 и выполняет тесты PHPUnit.
+Команда проверяет файлы Composer и расширения PHP, запускает PHPStan на уровне `max`, PHP CS Fixer с правилами PSR-12 и тесты PHPUnit. Проверка стиля не меняет исходники.
 
 ```sh
 docker compose exec -T app composer check
 ```
 
-Интеграционные тесты работают с MySQL в отдельной базе `blog_test`. Чтобы запустить только тесты, выполните `docker compose exec -T app composer test`.
+Интеграционные тесты используют отдельную базу `blog_test`. Данные для них готовит сам PHPUnit. [HTTP-тесты](tests/Integration/BlogHttpTest.php) запускают встроенный сервер PHP внутри контейнера. Они проверяют переход со второй страницы категории к статье и обратно, подсчёт просмотров, экранирование HTML и ответы при ошибках.
+
+Запустить только тесты можно командой `docker compose exec -T app composer test`. Для проверки зависимостей выполните `docker compose exec -T app composer audit --locked`. Этой команде нужен доступ к интернету.
+
+[GitHub Actions](.github/workflows/check.yml) запускает проверки при отправке изменений и создании pull request. Для PHP 8.1 и 8.4 предусмотрены отдельные сборки, у каждой своя MySQL.
 
 ## Остановка
 

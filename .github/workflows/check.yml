@@ -1,0 +1,28 @@
+name: Проверка блога
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.4']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Собрать приложение и запустить MySQL
+        run: |
+          docker compose build --build-arg PHP_VERSION=${{ matrix.php }} app
+          docker compose up -d --wait --wait-timeout 90 db
+      - name: Проверить код и запустить тесты
+        run: docker compose run --rm --no-deps app composer check
+      - name: Проверить зависимости
+        if: matrix.php == '8.4'
+        run: docker compose run --rm --no-deps app composer audit --locked
