@@ -1,3 +1,5 @@
+@use 'colors';
+
 .category-section + .category-section {
     margin-top: clamp(4.5rem, 8vw, 7.5rem);
 }
@@ -49,7 +51,7 @@
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
 
-    h3, time, p, a {
+    h3, .article-meta, p, a {
         margin-inline: clamp(0rem, 1vw, 0.875rem);
     }
 
@@ -62,7 +64,11 @@
         text-wrap: balance;
     }
 
-    time {
+    .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 1rem;
         margin-top: 0.65rem;
         font-size: 0.8125rem;
         color: #68717b;
@@ -70,7 +76,7 @@
 
     p {
         margin-block: 1rem;
-        color: #53626e;
+        color: colors.$muted;
         font-size: 0.9375rem;
         line-height: 1.55;
     }
@@ -94,6 +100,12 @@
     }
 }
 
+.view-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
 @media (min-width: 48rem) {
     .article-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -103,5 +115,9 @@
     .article-card {
         grid-row: span 5;
         grid-template-rows: subgrid;
+
+        &:nth-child(n + 4) {
+            margin-top: 3.5rem;
+        }
     }
 }

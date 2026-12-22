@@ -1,4 +1,6 @@
 @use 'articles';
+@use 'category';
+@use 'colors';
 
 @font-face {
     font-family: Onest;
@@ -16,10 +18,13 @@
 }
 
 $content-width: 70rem;
-$brand-color: #2b5364;
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -34,7 +39,7 @@ body {
 }
 
 a {
-    color: $brand-color;
+    color: colors.$brand;
     text-underline-offset: 0.22em;
 
     &:hover {
@@ -59,7 +64,7 @@ main {
 
 .site-header,
 .site-footer {
-    background: $brand-color;
+    background: colors.$brand;
     color: white;
 }
 
@@ -96,7 +101,7 @@ main {
     margin: 12vh auto;
     text-align: center;
 
-    h2 {
+    h1, h2 {
         margin: 0;
         font-size: 1.75rem;
     }

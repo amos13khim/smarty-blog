@@ -14,6 +14,7 @@ final class ArticleCard
         public readonly string $description,
         public readonly string $imagePath,
         public readonly DateTimeImmutable $publishedAt,
+        public readonly int $views,
     ) {
     }
 }

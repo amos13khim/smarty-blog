@@ -10,11 +10,7 @@
                 <h2 id="category-{$section->id}">{$section->name}</h2>
                 <a href="/categories/{$section->id}" aria-label="Все статьи в категории «{$section->name}»">Все статьи</a>
             </div>
-            <div class="article-grid">
-                {foreach $section->articles as $article}
-                    {include file='components/article-card.tpl' article=$article}
-                {/foreach}
-            </div>
+            {include file='components/article-grid.tpl' articles=$section->articles showViews=false}
         </section>
     {foreachelse}
         <div class="empty-state">

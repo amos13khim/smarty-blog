@@ -4,23 +4,11 @@ declare(strict_types=1);
 
 namespace Blog\Infrastructure;
 
-use Blog\Application\ArticleCard;
 use Blog\Application\CategorySection;
 use Blog\Application\LatestArticles;
-use DateTimeImmutable;
-use DateTimeZone;
 use PDO;
 
-/**
- * @phpstan-type ArticleRow array{
- *     category_name: string,
- *     id: int,
- *     title: string,
- *     description: string,
- *     image_path: string,
- *     published_at: string
- * }
- */
+/** @phpstan-import-type CardRow from ArticleCardMapper */
 final class PdoLatestArticles implements LatestArticles
 {
     public function __construct(private readonly PDO $db)
@@ -41,7 +29,7 @@ final class PdoLatestArticles implements LatestArticles
                 WHERE a.published_at <= UTC_TIMESTAMP()
             )
             SELECT c.id AS category_id, c.name AS category_name,
-                   a.id, a.title, a.description, a.image_path, a.published_at
+                   a.id, a.title, a.description, a.image_path, a.published_at, a.views
             FROM ranked r
             JOIN categories c ON c.id = r.category_id
             JOIN articles a ON a.id = r.article_id
@@ -52,23 +40,12 @@ final class PdoLatestArticles implements LatestArticles
         $statement->execute();
 
         // FETCH_GROUP использует первый столбец (category_id) как ключ группы.
-        /** @var array<int, non-empty-list<ArticleRow>> $groups */
+        /** @var array<int, non-empty-list<CardRow&array{category_name: string, ...}>> $groups */
         $groups = $statement->fetchAll(PDO::FETCH_GROUP | PDO::FETCH_ASSOC);
         $sections = [];
-        $utc = new DateTimeZone('UTC');
 
         foreach ($groups as $id => $rows) {
-            $cards = [];
-            foreach ($rows as $row) {
-                $cards[] = new ArticleCard(
-                    $row['id'],
-                    $row['title'],
-                    $row['description'],
-                    $row['image_path'],
-                    new DateTimeImmutable($row['published_at'], $utc),
-                );
-            }
-
+            $cards = array_map(ArticleCardMapper::fromRow(...), $rows);
             $sections[] = new CategorySection($id, $rows[0]['category_name'], $cards);
         }
 
