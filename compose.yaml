@@ -19,7 +19,7 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost/"]
+      test: ["CMD", "curl", "-fsSI", "http://localhost/"]
       interval: 10s
       timeout: 3s
       start_period: 5s

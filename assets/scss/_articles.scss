@@ -65,13 +65,7 @@
     }
 
     .article-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.25rem 1rem;
         margin-top: 0.65rem;
-        font-size: 0.8125rem;
-        color: #68717b;
     }
 
     p {
@@ -98,6 +92,15 @@
         text-decoration: underline;
         text-underline-offset: 0.16em;
     }
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    font-size: 0.8125rem;
+    color: #68717b;
 }
 
 .view-count {

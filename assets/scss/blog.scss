@@ -1,6 +1,7 @@
 @use 'articles';
 @use 'category';
 @use 'colors';
+@use 'story';
 
 @font-face {
     font-family: Onest;
@@ -49,6 +50,18 @@ a {
     &:focus-visible {
         outline: 3px solid currentColor;
         outline-offset: 4px;
+    }
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
     }
 }
 

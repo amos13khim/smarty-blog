@@ -1,17 +1,5 @@
 @use 'colors';
 
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.9375rem;
-    text-decoration: none;
-
-    &:hover {
-        text-decoration: underline;
-    }
-}
-
 .category-intro {
     display: flex;
     flex-wrap: wrap;
